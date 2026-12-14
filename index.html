@@ -105,7 +105,7 @@
       <a class="btn ghost" href="Yash_Goyal_Research_CV.pdf" download>Download CV (PDF)</a>
     </div>
     <div class="stats" aria-label="Headline numbers from the published paper">
-      <div class="stat"><b>96.8%</b><span>MNIST accuracy, Izhikevich neuron in the RISC-V EX stage</span></div>
+      <div class="stat"><b>96.8%</b><span>MNIST accuracy, Izhikevich fixed-point model (LIF: 90.7%)</span></div>
       <div class="stat"><b>95 MHz</b><span>post-route Fmax, LIF on SKY130 (0 DRC violations)</span></div>
       <div class="stat"><b>0.90 mm²</b><span>LIF die area, vs 3.24 mm² for Izhikevich</span></div>
       <div class="stat"><b>1,552 LUTs</b><span>LIF neuron core on Virtex-7: 1 DSP, 57.7 MHz</span></div>
@@ -122,7 +122,7 @@
       <article class="card wide">
         <span class="status pub">Published · Integration, The VLSI Journal, 2026</span>
         <h3>Processor-centric spiking neurons in a five-stage RISC-V pipeline</h3>
-        <p>A five-stage RV32I core with a spiking-neuron compute unit in the EX stage and three custom instructions per neuron model (LIF and Izhikevich). One physical neuron datapath is time-multiplexed over 266 logical neurons of a 784–256–10 MNIST network. On Virtex-7, LIF needs 1,552 LUTs and 1 DSP at 57.7 MHz; Izhikevich needs 11,834 LUTs and 9 DSPs. On SKY130 the trade-off is 90.7% accuracy in 0.90 mm² versus 96.8% in 3.24 mm². I was first and corresponding author.</p>
+        <p>A five-stage RV32I core with a spiking-neuron compute unit in the EX stage and three custom instructions per neuron model (LIF and Izhikevich). One physical neuron datapath is time-multiplexed over 266 logical neurons of a 784–256–10 MNIST network. On Virtex-7, LIF needs 1,552 LUTs and 1 DSP at 57.7 MHz; Izhikevich needs 11,834 LUTs and 9 DSPs. On SKY130, LIF takes 0.90 mm² against 3.24 mm² for Izhikevich; on 1,000 MNIST test images their fixed-point reference models reach 90.7% and 96.8%. I was first and corresponding author.</p>
         <div class="links"><a href="https://doi.org/10.1016/j.vlsi.2026.102949">Paper (DOI)</a><a href="https://github.com/SiliconForge-Lab/processor-centric-neuromorphic-computation">Code</a><a href="https://orcid.org/0009-0003-4590-1726">ORCID</a></div>
         <div class="chips"><span>SystemVerilog</span><span>Vivado</span><span>OpenLane / SKY130</span><span>Cadence</span><span>MNIST</span></div>
       </article>
@@ -151,9 +151,9 @@
       <article class="card">
         <span class="status">Open source</span>
         <h3>Contributions to Verible</h3>
-        <p>Open pull requests to the SystemVerilog parser and linter in chipsalliance/verible, fixing issues #2665 and #2664. Next up: RISC-V open-source fellowships.</p>
-        <div class="links"><a href="https://github.com/chipsalliance/verible/pull/2666">PR #2666</a><a href="https://github.com/chipsalliance/verible/pull/2667">PR #2667</a></div>
-        <div class="chips"><span>C++</span><span>SystemVerilog grammar</span><span>Bazel</span></div>
+        <p>Three pull requests to the SystemVerilog lexer, parser and formatter in chipsalliance/verible, fixing issues #2617, #2664 and #2665. Each comes with a reproduction and regression tests; all three are awaiting maintainer review.</p>
+        <div class="links"><a href="https://github.com/chipsalliance/verible/pull/2668">PR #2668</a><a href="https://github.com/chipsalliance/verible/pull/2667">PR #2667</a><a href="https://github.com/chipsalliance/verible/pull/2666">PR #2666</a></div>
+        <div class="chips"><span>C++</span><span>flex / bison</span><span>Bazel</span></div>
       </article>
 
     </div>
@@ -166,7 +166,7 @@
       <h2>About</h2>
       <p class="sub" style="margin-bottom:18px">Electronics &amp; communication engineer, New Delhi.</p>
       <p>I work where spiking neural networks meet real hardware. Most neuromorphic papers stop at an algorithm; I want to know the LUT count, the critical path, the milliwatts, and whether the RTL matches the model bit for bit.</p>
-      <p>In 2026 I was an R&amp;D FPGA intern at Keysight Technologies, where I built MIPI I3C decode and Ethernet trigger support for a production oscilloscope FPGA codebase and presented it to senior leadership. I graduate from NSUT this December, and I'm looking for research positions and PhD supervisors in neuromorphic and low-power digital design.</p>
+      <p>In 2026 I was an R&amp;D FPGA intern at Keysight Technologies, where I built MIPI I3C decode and Ethernet trigger support for a production oscilloscope FPGA codebase and presented it to senior leadership. I completed my B.Tech at NSUT in 2026 (convocation 17 December), and I'm looking for research positions and PhD supervisors in neuromorphic and low-power digital design.</p>
     </div>
     <dl class="facts">
       <div><dt>Education</dt><dd>B.Tech ECE, NSUT New Delhi, 2022–2026. First Class with Distinction.</dd></div>
