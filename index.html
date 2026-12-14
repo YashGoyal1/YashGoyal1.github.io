@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yash Goyal — Neuromorphic &amp; Digital VLSI Engineer</title>
+<meta name="description" content="Yash Goyal: digital VLSI and processor architecture engineer building RISC-V processors that execute spiking neural networks. Published in Integration, The VLSI Journal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e1311; --panel:#151c19; --line:#25302b; --text:#e8ece9; --muted:#97a39c;
+    --cu:#e0914f; --cu-soft:rgba(224,145,79,.14); --ok:#7fd1a0;
+    --serif:'Fraunces',Georgia,serif; --mono:'JetBrains Mono',ui-monospace,Consolas,monospace; --sans:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:var(--cu);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  /* faint "routing grid" backdrop */
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:56px 56px;opacity:.28;mask-image:radial-gradient(ellipse at 20% 0%,#000 0,transparent 70%)}
+  nav{position:sticky;top:0;background:rgba(14,19,17,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:58px}
+  nav .brand{font:500 14px var(--mono);color:var(--text)}
+  nav .brand b{color:var(--cu)}
+  nav ul{display:flex;gap:22px;list-style:none;padding:0;font:400 13px var(--mono)}
+  nav ul a{color:var(--muted)} nav ul a:hover{color:var(--text);text-decoration:none}
+  header.hero{padding:96px 0 72px}
+  .tag{font:500 13px var(--mono);color:var(--cu);letter-spacing:.06em;text-transform:uppercase}
+  h1{font:600 clamp(38px,6.4vw,68px)/1.06 var(--serif);letter-spacing:-.02em;margin:18px 0 22px;max-width:15ch}
+  h1 em{font-style:italic;font-weight:400;color:var(--cu)}
+  .lede{font-size:19px;color:#c3ccc7;max-width:56ch}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .btn{display:inline-block;padding:12px 20px;border-radius:6px;font:500 14px var(--mono);border:1px solid var(--cu);cursor:pointer}
+  .btn.primary{background:var(--cu);color:#1a1209} .btn.primary:hover{text-decoration:none;filter:brightness(1.08)}
+  .btn.ghost{background:transparent;color:var(--cu)} .btn.ghost:hover{background:var(--cu-soft);text-decoration:none}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:56px}
+  .stat{background:var(--panel);padding:20px 18px}
+  .stat b{display:block;font:600 28px var(--serif);color:var(--text)}
+  .stat span{font:400 12px/1.4 var(--mono);color:var(--muted)}
+  section{padding:72px 0;border-top:1px solid var(--line)}
+  h2{font:600 32px/1.15 var(--serif);letter-spacing:-.01em;margin-bottom:8px}
+  .sub{color:var(--muted);margin-bottom:36px;max-width:60ch}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:var(--cu);transform:translateY(-2px)}
+  .card.wide{grid-column:1/-1}
+  .status{align-self:flex-start;font:500 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+  .status.pub{color:var(--ok);border-color:rgba(127,209,160,.4)}
+  .card h3{font:600 22px/1.25 var(--serif)}
+  .card p{color:#b9c3bd;font-size:15.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+  .chips span{font:400 12px var(--mono);color:var(--muted);background:#0b100e;border:1px solid var(--line);padding:3px 9px;border-radius:5px}
+  .links{display:flex;gap:16px;font:500 13px var(--mono)}
+  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:48px}
+  .about p+p{margin-top:16px}
+  dl.facts{border-left:2px solid var(--cu);padding-left:20px;display:grid;gap:18px;align-content:start}
+  dl.facts dt{font:500 12px var(--mono);color:var(--cu);text-transform:uppercase;letter-spacing:.06em}
+  dl.facts dd{margin:2px 0 0;color:#cdd5d0;font-size:15.5px}
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  form{display:grid;gap:14px}
+  label{font:500 12px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;display:grid;gap:6px}
+  input,textarea{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:11px 13px;color:var(--text);font:400 16px var(--sans);width:100%}
+  input:focus,textarea:focus{outline:2px solid var(--cu);outline-offset:1px;border-color:transparent}
+  textarea{min-height:130px;resize:vertical}
+  .note{font:400 13px/1.5 var(--mono);color:var(--muted)}
+  .direct{list-style:none;padding:0;display:grid;gap:14px;font-size:16px}
+  .direct li{display:grid;gap:2px} .direct small{font:500 12px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font:400 13px var(--mono)}
+  :focus-visible{outline:2px solid var(--cu);outline-offset:2px}
+  @media (max-width:800px){
+    nav ul{gap:14px} nav ul li:nth-child(n+4){display:none}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .grid,.about,.contact{grid-template-columns:1fr}
+    header.hero{padding:64px 0 48px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><b>&gt;</b> yash.goyal</a>
+    <ul>
+      <li><a href="#work">work</a></li>
+      <li><a href="#about">about</a></li>
+      <li><a href="#contact">contact</a></li>
+      <li><a href="Yash_Goyal_Research_CV.pdf" download>cv.pdf</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="tag">Digital VLSI · Processor architecture · Neuromorphic hardware</div>
+    <h1>Processors that <em>think</em> in spikes.</h1>
+    <p class="lede">I'm Yash Goyal. I put spiking neurons inside RISC-V pipelines, then measure what they cost in LUTs, silicon area, power and accuracy — on FPGA and ASIC flows.</p>
+    <div class="cta">
+      <a class="btn primary" href="#work">See the work</a>
+      <a class="btn ghost" href="Yash_Goyal_Research_CV.pdf" download>Download CV (PDF)</a>
+    </div>
+    <div class="stats" aria-label="Headline numbers from the published paper">
+      <div class="stat"><b>96.8%</b><span>MNIST accuracy, Izhikevich neuron in the RISC-V EX stage</span></div>
+      <div class="stat"><b>95 MHz</b><span>post-route Fmax, LIF on SKY130 (0 DRC violations)</span></div>
+      <div class="stat"><b>0.90 mm²</b><span>LIF die area, vs 3.24 mm² for Izhikevich</span></div>
+      <div class="stat"><b>1,552 LUTs</b><span>LIF neuron core on Virtex-7: 1 DSP, 57.7 MHz</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+    <p class="sub">Three research threads: a neuron inside the processor, two neurons compared fairly, and a hard look at whether coverage numbers can be trusted.</p>
+    <div class="grid">
+
+      <article class="card wide">
+        <span class="status pub">Published · Integration, The VLSI Journal, 2026</span>
+        <h3>Processor-centric spiking neurons in a five-stage RISC-V pipeline</h3>
+        <p>A five-stage RV32I core with a spiking-neuron compute unit in the EX stage and three custom instructions per neuron model (LIF and Izhikevich). One physical neuron datapath is time-multiplexed over 266 logical neurons of a 784–256–10 MNIST network. On Virtex-7, LIF needs 1,552 LUTs and 1 DSP at 57.7 MHz; Izhikevich needs 11,834 LUTs and 9 DSPs. On SKY130 the trade-off is 90.7% accuracy in 0.90 mm² versus 96.8% in 3.24 mm². I was first and corresponding author.</p>
+        <div class="links"><a href="https://doi.org/10.1016/j.vlsi.2026.102949">Paper (DOI)</a><a href="https://github.com/SiliconForge-Lab/processor-centric-neuromorphic-computation">Code</a><a href="https://orcid.org/0009-0003-4590-1726">ORCID</a></div>
+        <div class="chips"><span>SystemVerilog</span><span>Vivado</span><span>OpenLane / SKY130</span><span>Cadence</span><span>MNIST</span></div>
+      </article>
+
+      <article class="card">
+        <span class="status">Manuscript in preparation</span>
+        <h3>Matched-pair LIF vs. adaptive SNN coprocessor</h3>
+        <p>Two separately authored RTL variants behind one AXI4-Lite register map, so the comparison is fair. LIF is the b=0, d=0 reduction of the adaptive neuron, verified bit-exact against a Python model. Implemented across FPGA (Virtex-7) and two ASIC flows (OpenLane SKY130 and Cadence Genus 45 nm), and tested on MNIST and real event-camera N-MNIST data.</p>
+        <div class="chips"><span>AXI4-Lite</span><span>Genus 45 nm</span><span>N-MNIST</span><span>co-simulation</span></div>
+      </article>
+
+      <article class="card">
+        <span class="status">Under review · Integration</span>
+        <h3>When coverage improves and detection does not</h3>
+        <p>A sole-author mutation study: 610 runs comparing constrained-random and coverage-feedback UVM stimulus on two AXI4-Lite peripherals. Hard-bin coverage went from 64% to 100%, yet one mutant went from caught in 5/5 seeds to 0/5, because the coverage model ignored byte strobes. Re-scoring identical stimulus under four coverage models reversed the ranking.</p>
+        <div class="chips"><span>UVM</span><span>SVA</span><span>mutation testing</span><span>statistics</span></div>
+      </article>
+
+      <article class="card">
+        <span class="status">Ongoing</span>
+        <h3>RISC-V + SNN verification framework</h3>
+        <p>Bit-accurate Python golden models, an assembler for RV32I plus custom SNN instructions, an RTL-vs-golden trace comparator, a cocotb suite and a UVM environment. My own measured results: 49/49 tests passing, 98.4% functional coverage, 30/30 injected spike faults detected.</p>
+        <div class="chips"><span>Python</span><span>cocotb</span><span>UVM</span><span>Verilator</span></div>
+      </article>
+
+      <article class="card">
+        <span class="status">Open source</span>
+        <h3>Contributions to Verible</h3>
+        <p>Open pull requests to the SystemVerilog parser and linter in chipsalliance/verible, fixing issues #2665 and #2664. Next up: RISC-V open-source fellowships.</p>
+        <div class="links"><a href="https://github.com/chipsalliance/verible/pull/2666">PR #2666</a><a href="https://github.com/chipsalliance/verible/pull/2667">PR #2667</a></div>
+        <div class="chips"><span>C++</span><span>SystemVerilog grammar</span><span>Bazel</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About</h2>
+      <p class="sub" style="margin-bottom:18px">Electronics &amp; communication engineer, New Delhi.</p>
+      <p>I work where spiking neural networks meet real hardware. Most neuromorphic papers stop at an algorithm; I want to know the LUT count, the critical path, the milliwatts, and whether the RTL matches the model bit for bit.</p>
+      <p>In 2026 I was an R&amp;D FPGA intern at Keysight Technologies, where I built MIPI I3C decode and Ethernet trigger support for a production oscilloscope FPGA codebase and presented it to senior leadership. I graduate from NSUT this December, and I'm looking for research positions and PhD supervisors in neuromorphic and low-power digital design.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Education</dt><dd>B.Tech ECE, NSUT New Delhi, 2022–2026. First Class with Distinction.</dd></div>
+      <div><dt>Tools</dt><dd>SystemVerilog, Verilog, Python, C · Vivado, Quartus · OpenLane, Genus, Innovus · UVM, cocotb</dd></div>
+      <div><dt>Interested in</dt><dd>Processor microarchitecture, neuromorphic and edge-AI accelerators, verification quality</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Get in touch</h2>
+      <p class="sub">Research collaboration, a supervisor conversation, or a hardware role — write to me.</p>
+      <form id="f">
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Your email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Message<textarea name="msg" required></textarea></label>
+        <button class="btn primary" type="submit">Write the email</button>
+        <p class="note" id="fnote">This opens your email app with the message filled in. If nothing opens, copy my address from the right.</p>
+      </form>
+    </div>
+    <div>
+      <h2 style="font-size:24px;margin-bottom:20px">Direct</h2>
+      <ul class="direct">
+        <li><small>Email</small><a href="mailto:yash2002goyal@gmail.com">yash2002goyal@gmail.com</a></li>
+        <li><small>GitHub</small><a href="https://github.com/YashGoyal1">github.com/YashGoyal1</a></li>
+        <li><small>LinkedIn</small><a href="https://www.linkedin.com/in/yash-goyal-rtl">linkedin.com/in/yash-goyal-rtl</a></li>
+        <li><small>ORCID</small><a href="https://orcid.org/0009-0003-4590-1726">0009-0003-4590-1726</a></li>
+        <li><small>CV</small><a href="Yash_Goyal_Research_CV.pdf" download>Yash_Goyal_Research_CV.pdf</a> (2 pages)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">© 2026 Yash Goyal · New Delhi, India</div></footer>
+
+<script>
+  document.getElementById('f').addEventListener('submit', function(e){
+    e.preventDefault();
+    var d = new FormData(e.target);
+    var body = d.get('msg') + '\n\n— ' + d.get('name') + ' (' + d.get('email') + ')';
+    location.href = 'mailto:yash2002goyal@gmail.com?subject=' +
+      encodeURIComponent('Message from your website: ' + d.get('name')) +
+      '&body=' + encodeURIComponent(body);
+    document.getElementById('fnote').textContent = 'Email draft created. If your email app did not open, write to yash2002goyal@gmail.com.';
+  });
+</script>
+</body>
+</html>
